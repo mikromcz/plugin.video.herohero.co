@@ -14,8 +14,6 @@
         <setting id="use_isa" type="bool" label="30014" default="true"/>
         <setting id="sync_progress" type="bool" label="30018" default="true"/>
         <setting id="thumb_width" type="enum" label="30015" values="320|640|1280" default="1"/>
-        <setting id="view_creators" type="enum" label="30016" lvalues="30040|30041|30042|30043|30044|30045|30046" default="2"/>
-        <setting id="view_posts" type="enum" label="30017" lvalues="30040|30041|30042|30043|30044|30045|30046" default="0"/>
     </category>
     <category label="30020">
         <setting id="cache_enabled" type="bool" label="30021" default="true"/>

@@ -60,14 +60,6 @@ msgctxt "#30015"
 msgid "Thumbnail width (px)"
 msgstr ""
 
-msgctxt "#30016"
-msgid "Creator list view"
-msgstr ""
-
-msgctxt "#30017"
-msgid "Post list view"
-msgstr ""
-
 msgctxt "#30018"
 msgid "Sync watch progress with Herohero"
 msgstr ""
@@ -121,34 +113,6 @@ msgid "German"
 msgstr ""
 
 # --- Main menu --------------------------------------------------------------
-
-msgctxt "#30040"
-msgid "Skin default"
-msgstr ""
-
-msgctxt "#30041"
-msgid "List"
-msgstr ""
-
-msgctxt "#30042"
-msgid "Wide list"
-msgstr ""
-
-msgctxt "#30043"
-msgid "Poster"
-msgstr ""
-
-msgctxt "#30044"
-msgid "Info wall"
-msgstr ""
-
-msgctxt "#30045"
-msgid "Wall"
-msgstr ""
-
-msgctxt "#30046"
-msgid "Fanart"
-msgstr ""
 
 msgctxt "#30100"
 msgid "Home"

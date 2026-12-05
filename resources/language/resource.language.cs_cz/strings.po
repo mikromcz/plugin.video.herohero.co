@@ -60,14 +60,6 @@ msgctxt "#30015"
 msgid "Thumbnail width (px)"
 msgstr "Šířka náhledů (px)"
 
-msgctxt "#30016"
-msgid "Creator list view"
-msgstr "Zobrazení seznamu tvůrců"
-
-msgctxt "#30017"
-msgid "Post list view"
-msgstr "Zobrazení seznamu příspěvků"
-
 msgctxt "#30018"
 msgid "Sync watch progress with Herohero"
 msgstr "Synchronizovat průběh sledování s Herohero"
@@ -121,34 +113,6 @@ msgid "German"
 msgstr "Němčina"
 
 # --- Main menu --------------------------------------------------------------
-
-msgctxt "#30040"
-msgid "Skin default"
-msgstr "Výchozí podle vzhledu"
-
-msgctxt "#30041"
-msgid "List"
-msgstr "Seznam"
-
-msgctxt "#30042"
-msgid "Wide list"
-msgstr "Široký seznam"
-
-msgctxt "#30043"
-msgid "Poster"
-msgstr "Plakát"
-
-msgctxt "#30044"
-msgid "Info wall"
-msgstr "Informační stěna"
-
-msgctxt "#30045"
-msgid "Wall"
-msgstr "Stěna"
-
-msgctxt "#30046"
-msgid "Fanart"
-msgstr "Fanart"
 
 msgctxt "#30100"
 msgid "Home"

@@ -37,8 +37,6 @@ KODI_MAJOR = int(xbmc.getInfoLabel('System.BuildVersion').split('.')[0] or 19)
 LOCALES = ['', 'en', 'cs', 'sk', 'pl', 'es', 'de']  # index = setting value
 PAGE_SIZES = [10, 20, 30, 50]
 THUMB_WIDTHS = [320, 640, 1280]
-# Estuary view ids for: skin default, List, Wide list, Poster, Info wall, Wall, Fanart
-VIEW_IDS = [0, 50, 55, 51, 54, 500, 502]
 CATEGORY_LABELS = {
     'news-politics-commentary': 30120,
     'sports': 30121,
@@ -83,7 +81,6 @@ def setting_bool(key):
 class Plugin(object):
     def __init__(self, argv):
         self.base = argv[0]
-        self.path = argv[0] + argv[2]  # what Kodi reports as Container.FolderPath
         self.handle = int(argv[1])
         self.params = dict(parse_qsl(argv[2].lstrip('?'), keep_blank_values=True))
         # Kodi passes 'resume:true' / 'resume:false' after its own resume prompt.
@@ -147,21 +144,10 @@ class Plugin(object):
         li.setArt({'icon': 'DefaultFolder.png', 'thumb': 'DefaultFolder.png', 'fanart': FANART})
         xbmcplugin.addDirectoryItem(self.handle, self.base + '?' + urlencode(params), li, True)
 
-    def end(self, content='videos', cache=True, view=None):
+    def end(self, content='videos', cache=True):
         xbmcplugin.setContent(self.handle, content)
         xbmcplugin.addSortMethod(self.handle, xbmcplugin.SORT_METHOD_UNSORTED)
         xbmcplugin.endOfDirectory(self.handle, succeeded=True, cacheToDisc=cache)
-        view_id = VIEW_IDS[min(setting_int(view, 0), len(VIEW_IDS) - 1)] if view else 0
-        if view_id:
-            # SetViewMode is ignored if it arrives before Kodi shows this listing,
-            # so wait (max ~3 s) until the container is ours.
-            monitor = xbmc.Monitor()
-            for _ in range(60):
-                if xbmc.getInfoLabel('Container.FolderPath') == self.path:
-                    break
-                if monitor.waitForAbort(0.05):
-                    return
-            xbmc.executebuiltin('Container.SetViewMode(%d)' % view_id)
 
     # --------------------------------------------------------------- dispatch
     def run(self):
@@ -402,7 +388,7 @@ class Plugin(object):
             li = self.media_item(label, post, info, asset)
             xbmcplugin.addDirectoryItem(
                 self.handle, self.play_url(post['id'], idx, asset), li, False)
-        self.end('videos', view='view_posts')
+        self.end('videos')
 
     def list_posts(self, posts, cursor, show_creator=False, cache=True):
         for post in posts:
@@ -410,7 +396,7 @@ class Plugin(object):
             if item:
                 xbmcplugin.addDirectoryItem(self.handle, *item)
         self.add_next_page(cursor)
-        self.end('videos', cache=cache, view='view_posts')
+        self.end('videos', cache=cache)
 
     def post_info(self, post):
         user = post.get('user') or {}
@@ -600,7 +586,7 @@ class Plugin(object):
             xbmcplugin.addDirectoryItem(self.handle, self.url(action='creator', id=user['id']),
                                         li, True)
         self.add_next_page(cursor)
-        self.end('videos', view='view_creators')
+        self.end('videos')
 
     # ---------------------------------------------------------------- playback
     def do_play(self):

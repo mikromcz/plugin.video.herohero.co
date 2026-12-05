@@ -37,10 +37,10 @@ Bez přihlášení funguje sekce Objevovat a hledání tvůrců. Obsah pro před
 | Sekce | Volby |
 |---|---|
 | Účet | e-mail, heslo, Přihlásit se, Odhlásit se, stav přihlášení |
-| Obsah | jazyk sekce Objevovat, počet položek na stránku, zamčené příspěvky, InputStream Adaptive, synchronizace průběhu, šířka náhledů, zobrazení seznamů tvůrců a příspěvků |
+| Obsah | jazyk sekce Objevovat, počet položek na stránku, zamčené příspěvky, InputStream Adaptive, synchronizace průběhu, šířka náhledů |
 | Mezipaměť | zapnutí, doba platnosti pro feedy a pro Objevovat, vymazání |
 
-Čísla zobrazení (Široký seznam apod.) odpovídají výchozímu vzhledu Estuary. U jiného vzhledu nechte volbu „Výchozí podle vzhledu“.
+Zobrazení seznamů (např. Široký seznam) zvolte v Kodi v bočním menu (šipka doleva). Kodi si ho zapamatuje pro všechny seznamy doplňku.
 
 ## Jak to funguje
 
