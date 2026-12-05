@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="plugin.video.herohero.co" name="Herohero" version="1.2.0" provider-name="mikrom">
+    <requires>
+        <import addon="xbmc.python" version="3.0.0"/>
+        <import addon="script.module.requests" version="2.22.0"/>
+        <import addon="inputstream.adaptive" version="19.0.0" optional="true"/>
+        <import addon="plugin.video.youtube" version="6.0.0" optional="true"/>
+    </requires>
+    <extension point="xbmc.python.pluginsource" library="default.py">
+        <provides>video audio</provides>
+    </extension>
+    <extension point="xbmc.service" library="service.py" start="login"/>
+    <extension point="xbmc.addon.metadata">
+        <summary lang="en_GB">Watch videos and podcasts from Herohero creators</summary>
+        <summary lang="cs_CZ">Videa a podcasty od tvůrců na Herohero</summary>
+        <description lang="en_GB">Unofficial Kodi client for herohero.co. Browse your feed, followed creators and subscriptions, explore new creators and play their videos and podcasts. Log in with your Herohero e-mail and password in the add-on settings to access subscriber-only content.</description>
+        <description lang="cs_CZ">Neoficiální doplněk pro herohero.co. Procházejte svůj feed, sledované tvůrce a předplatné, objevujte nové tvůrce a přehrávejte jejich videa a podcasty. Pro obsah pro předplatitele se přihlaste e-mailem a heslem v nastavení doplňku.</description>
+        <disclaimer lang="en_GB">This add-on is not affiliated with or endorsed by Herohero.</disclaimer>
+        <platform>all</platform>
+        <license>MIT</license>
+        <website>https://herohero.co</website>
+        <news>1.2.0 - Two-factor authentication (authenticator app) supported at login&#10;1.1.2 - Fix possible Kodi crash after playback: refresh the listing only when Kodi is idle&#10;1.1.1 - Fix: creator lists (Following, Subscriptions, Explore) now really open in the chosen view (Wide list)&#10;1.1.0 - Watch progress synced with herohero.co both ways: resume where you left off, progress bars, Continue watching includes Kodi playback&#10;1.0.2 - Wide list view for creators (configurable view modes); context menu: follow/unfollow, save/remove post&#10;1.0.1 - Log in button and login status in settings; menu reloads after closing settings&#10;1.0.0 - Initial release</news>
+        <assets>
+            <icon>resources/media/icon.png</icon>
+            <fanart>resources/media/fanart.jpg</fanart>
+        </assets>
+    </extension>
+</addon>

@@ -1,0 +1,20 @@
+# Captured pages, HAR files and logs used during development.
+# The HAR contains login credentials and session tokens - never commit it.
+dev/
+*.har
+*.log
+
+# Build output (release zips are attached to GitHub Releases)
+dist/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini

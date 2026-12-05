@@ -1,0 +1,409 @@
+# Kodi Media Center language file
+# Addon Name: Herohero
+# Addon id: plugin.video.herohero.co
+msgid ""
+msgstr ""
+"Project-Id-Version: plugin.video.herohero.co\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en_GB\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+# --- Settings ---------------------------------------------------------------
+
+msgctxt "#30000"
+msgid "Account"
+msgstr ""
+
+msgctxt "#30001"
+msgid "E-mail"
+msgstr ""
+
+msgctxt "#30002"
+msgid "Password"
+msgstr ""
+
+msgctxt "#30003"
+msgid "Log out"
+msgstr ""
+
+msgctxt "#30004"
+msgid "Log in"
+msgstr ""
+
+msgctxt "#30005"
+msgid "Status"
+msgstr ""
+
+msgctxt "#30010"
+msgid "Content"
+msgstr ""
+
+msgctxt "#30011"
+msgid "Explore language"
+msgstr ""
+
+msgctxt "#30012"
+msgid "Items per page"
+msgstr ""
+
+msgctxt "#30013"
+msgid "Show locked posts"
+msgstr ""
+
+msgctxt "#30014"
+msgid "Play HLS through InputStream Adaptive"
+msgstr ""
+
+msgctxt "#30015"
+msgid "Thumbnail width (px)"
+msgstr ""
+
+msgctxt "#30016"
+msgid "Creator list view"
+msgstr ""
+
+msgctxt "#30017"
+msgid "Post list view"
+msgstr ""
+
+msgctxt "#30018"
+msgid "Sync watch progress with Herohero"
+msgstr ""
+
+msgctxt "#30020"
+msgid "Cache"
+msgstr ""
+
+msgctxt "#30021"
+msgid "Enable cache"
+msgstr ""
+
+msgctxt "#30022"
+msgid "Cache feeds and creator pages (minutes)"
+msgstr ""
+
+msgctxt "#30023"
+msgid "Cache Explore (minutes)"
+msgstr ""
+
+msgctxt "#30024"
+msgid "Clear cache"
+msgstr ""
+
+msgctxt "#30030"
+msgid "Auto (Kodi language)"
+msgstr ""
+
+msgctxt "#30031"
+msgid "English"
+msgstr ""
+
+msgctxt "#30032"
+msgid "Czech"
+msgstr ""
+
+msgctxt "#30033"
+msgid "Slovak"
+msgstr ""
+
+msgctxt "#30034"
+msgid "Polish"
+msgstr ""
+
+msgctxt "#30035"
+msgid "Spanish"
+msgstr ""
+
+msgctxt "#30036"
+msgid "German"
+msgstr ""
+
+# --- Main menu --------------------------------------------------------------
+
+msgctxt "#30040"
+msgid "Skin default"
+msgstr ""
+
+msgctxt "#30041"
+msgid "List"
+msgstr ""
+
+msgctxt "#30042"
+msgid "Wide list"
+msgstr ""
+
+msgctxt "#30043"
+msgid "Poster"
+msgstr ""
+
+msgctxt "#30044"
+msgid "Info wall"
+msgstr ""
+
+msgctxt "#30045"
+msgid "Wall"
+msgstr ""
+
+msgctxt "#30046"
+msgid "Fanart"
+msgstr ""
+
+msgctxt "#30100"
+msgid "Home"
+msgstr ""
+
+msgctxt "#30101"
+msgid "Continue watching"
+msgstr ""
+
+msgctxt "#30102"
+msgid "Following"
+msgstr ""
+
+msgctxt "#30103"
+msgid "Subscriptions"
+msgstr ""
+
+msgctxt "#30104"
+msgid "Saved posts"
+msgstr ""
+
+msgctxt "#30105"
+msgid "Watch history"
+msgstr ""
+
+msgctxt "#30106"
+msgid "Explore"
+msgstr ""
+
+msgctxt "#30107"
+msgid "Search"
+msgstr ""
+
+msgctxt "#30108"
+msgid "Log in (open settings)"
+msgstr ""
+
+# --- Explore ----------------------------------------------------------------
+
+msgctxt "#30110"
+msgid "Most visited"
+msgstr ""
+
+msgctxt "#30111"
+msgid "New & Rising"
+msgstr ""
+
+msgctxt "#30112"
+msgid "Fan favorites"
+msgstr ""
+
+msgctxt "#30113"
+msgid "Try for free"
+msgstr ""
+
+msgctxt "#30114"
+msgid "Featured posts"
+msgstr ""
+
+msgctxt "#30115"
+msgid "Categories"
+msgstr ""
+
+msgctxt "#30120"
+msgid "News & Commentary"
+msgstr ""
+
+msgctxt "#30121"
+msgid "Sports"
+msgstr ""
+
+msgctxt "#30122"
+msgid "Fitness & Wellbeing"
+msgstr ""
+
+msgctxt "#30123"
+msgid "Travel"
+msgstr ""
+
+msgctxt "#30124"
+msgid "Education"
+msgstr ""
+
+msgctxt "#30125"
+msgid "Entertainment"
+msgstr ""
+
+# --- Search -----------------------------------------------------------------
+
+msgctxt "#30130"
+msgid "Search creators"
+msgstr ""
+
+msgctxt "#30131"
+msgid "Search posts"
+msgstr ""
+
+msgctxt "#30132"
+msgid "New search"
+msgstr ""
+
+msgctxt "#30133"
+msgid "Clear search history"
+msgstr ""
+
+# --- Listings ---------------------------------------------------------------
+
+msgctxt "#30140"
+msgid "Next page"
+msgstr ""
+
+msgctxt "#30141"
+msgid "Most popular"
+msgstr ""
+
+msgctxt "#30142"
+msgid "Oldest first"
+msgstr ""
+
+msgctxt "#30150"
+msgid "Locked post"
+msgstr ""
+
+msgctxt "#30151"
+msgid "Subscribe to this creator on herohero.co to watch this post."
+msgstr ""
+
+msgctxt "#30152"
+msgid "This post has no playable media."
+msgstr ""
+
+msgctxt "#30153"
+msgid "Login failed: %s"
+msgstr ""
+
+msgctxt "#30154"
+msgid "Cache cleared"
+msgstr ""
+
+msgctxt "#30155"
+msgid "Logged out"
+msgstr ""
+
+msgctxt "#30156"
+msgid "Set your Herohero e-mail and password in the add-on settings."
+msgstr ""
+
+msgctxt "#30157"
+msgid "Network error: %s"
+msgstr ""
+
+msgctxt "#30158"
+msgid "Live streams are not supported."
+msgstr ""
+
+msgctxt "#30159"
+msgid "Install the YouTube add-on to play this video."
+msgstr ""
+
+msgctxt "#30160"
+msgid "Go to creator"
+msgstr ""
+
+msgctxt "#30161"
+msgid "Refresh (clear cache)"
+msgstr ""
+
+msgctxt "#30162"
+msgid "Part %d"
+msgstr ""
+
+msgctxt "#30163"
+msgid "Error: %s"
+msgstr ""
+
+msgctxt "#30164"
+msgid "%d posts"
+msgstr ""
+
+msgctxt "#30165"
+msgid "%d followers"
+msgstr ""
+
+msgctxt "#30166"
+msgid "Logged in as %s"
+msgstr ""
+
+msgctxt "#30167"
+msgid "Not logged in"
+msgstr ""
+
+msgctxt "#30170"
+msgid "Follow"
+msgstr ""
+
+msgctxt "#30171"
+msgid "Unfollow"
+msgstr ""
+
+msgctxt "#30172"
+msgid "Save post"
+msgstr ""
+
+msgctxt "#30173"
+msgid "Remove from saved"
+msgstr ""
+
+msgctxt "#30174"
+msgid "You're now following %s"
+msgstr ""
+
+msgctxt "#30175"
+msgid "Unfollowed %s"
+msgstr ""
+
+msgctxt "#30176"
+msgid "Post saved"
+msgstr ""
+
+msgctxt "#30177"
+msgid "Removed from saved posts"
+msgstr ""
+
+msgctxt "#30178"
+msgid "Stop following %s?"
+msgstr ""
+
+msgctxt "#30180"
+msgid "Resume from %s"
+msgstr ""
+
+msgctxt "#30181"
+msgid "Play from beginning"
+msgstr ""
+
+msgctxt "#30191"
+msgid "Code from your authenticator app"
+msgstr ""
+
+msgctxt "#30192"
+msgid "Login needs the code from your authenticator app: open the add-on menu or press Log in in the settings."
+msgstr ""
+
+msgctxt "#30193"
+msgid "Wrong code, try again"
+msgstr ""
+
+msgctxt "#30194"
+msgid "wrong e-mail or password"
+msgstr ""
+
+msgctxt "#30195"
+msgid "wrong code from the authenticator app"
+msgstr ""
+
+msgctxt "#30196"
+msgid "too many attempts, try again later"
+msgstr ""
