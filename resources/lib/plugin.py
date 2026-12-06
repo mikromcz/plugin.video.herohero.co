@@ -855,20 +855,31 @@ def format_time(seconds):
     return '%d:%02d:%02d' % (h, m, s) if h else '%d:%02d' % (m, s)
 
 
+OVERLAY_UNWATCHED, OVERLAY_WATCHED = 4, 5  # CGUIListItem::GUIIconOverlay
+
+
 def set_progress(li, resume=None, playcount=None):
-    """Resume point (seconds, total) and watched flag for the skin."""
+    """Resume point (seconds, total) and watched flag for the skin.
+
+    Skins draw the tick from ListItem.Overlay, not from the play count. Kodi's video
+    window derives the overlay from the play count itself, other windows (e.g. a
+    listing opened from Music) don't - so set it explicitly. 'overlay' is not one
+    of the deprecated setInfo keys.
+    """
     if KODI_MAJOR >= 20:
         tag = li.getVideoInfoTag()
         if resume:
             tag.setResumePoint(resume[0], resume[1])
         if playcount is not None:
             tag.setPlaycount(playcount)
+            li.setInfo('video', {'overlay': OVERLAY_WATCHED if playcount else OVERLAY_UNWATCHED})
         return
     if resume:
         li.setProperty('ResumeTime', str(resume[0]))
         li.setProperty('TotalTime', str(resume[1]))
     if playcount is not None:
-        li.setInfo('video', {'playcount': playcount})
+        li.setInfo('video', {'playcount': playcount,
+                             'overlay': OVERLAY_WATCHED if playcount else OVERLAY_UNWATCHED})
 
 
 def has_inputstream_adaptive():
