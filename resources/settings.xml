@@ -13,6 +13,7 @@
         <setting id="show_locked" type="bool" label="30013" default="true"/>
         <setting id="use_isa" type="bool" label="30014" default="true"/>
         <setting id="sync_progress" type="bool" label="30018" default="true"/>
+        <setting id="autoplay_next" type="bool" label="30019" default="true"/>
         <setting id="thumb_width" type="enum" label="30015" values="320|640|1280" default="1"/>
     </category>
     <category label="30020">

@@ -590,6 +590,8 @@ class Plugin(object):
 
     # ---------------------------------------------------------------- playback
     def do_play(self):
+        if ADDON.getSetting('autoplay_next') == 'false':
+            self.trim_autoplay_queue()
         # Always fetch fresh: stream URLs are signed and subscription state can change.
         post = self.api.post(self.params['id'])
         if not post or post.get('__typename') != 'CompleteContentPost':
@@ -661,6 +663,33 @@ class Plugin(object):
             }))
         log('Playing %s from %.0fs' % (path.split('?')[0], start))
         xbmcplugin.setResolvedUrl(self.handle, True, li)
+
+    def trim_autoplay_queue(self):
+        """Stop Kodi from playing the next video when this one ends.
+
+        With Kodi's "Play next video automatically" on, Kodi queues the rest of the
+        folder in the video playlist and starts at the chosen item. If that playlist
+        is what is resolving us right now, drop our items queued after it.
+        """
+        try:
+            playlist = xbmc.PlayList(xbmc.PLAYLIST_VIDEO)
+            size, pos = playlist.size(), playlist.getposition()
+            if size < 2 or not 0 <= pos < size:
+                return
+            current = playlist[pos].getPath()
+            if query_of(current) != self.params:
+                return  # not started from this playlist
+            prefix = 'plugin://%s/' % ADDON_ID
+            removed = 0
+            for i in range(size - 1, pos, -1):
+                path = playlist[i].getPath()
+                if path.startswith(prefix) and path != current:
+                    playlist.remove(path)
+                    removed += 1
+            if removed:
+                log('Autoplay off: removed %d queued item(s)' % removed)
+        except (RuntimeError, IndexError, AttributeError) as e:
+            log('Could not trim the playlist: %r' % e, xbmc.LOGWARNING)
 
     def resume_position(self, asset):
         """Where to start: 0, the saved position, or None if the user cancelled."""
@@ -736,6 +765,13 @@ def strip_html(text):
     text = _BR_RE.sub('\n', text)
     text = unescape(_TAG_RE.sub('', text))
     return re.sub(r'\n{3,}', '\n\n', text).strip()
+
+
+def query_of(url):
+    """Parameters of a plugin:// URL, as the plugin parses them."""
+    if not url.startswith('plugin://%s/' % ADDON_ID) or '?' not in url:
+        return None
+    return dict(parse_qsl(url.split('?', 1)[1], keep_blank_values=True))
 
 
 def playable_assets(post):

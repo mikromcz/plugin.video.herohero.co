@@ -37,10 +37,12 @@ Bez přihlášení funguje sekce Objevovat a hledání tvůrců. Obsah pro před
 | Sekce | Volby |
 |---|---|
 | Účet | e-mail, heslo, Přihlásit se, Odhlásit se, stav přihlášení |
-| Obsah | jazyk sekce Objevovat, počet položek na stránku, zamčené příspěvky, InputStream Adaptive, synchronizace průběhu, šířka náhledů |
+| Obsah | jazyk sekce Objevovat, počet položek na stránku, zamčené příspěvky, InputStream Adaptive, synchronizace průběhu, automatické přehrání dalšího videa, šířka náhledů |
 | Mezipaměť | zapnutí, doba platnosti pro feedy a pro Objevovat, vymazání |
 
 Zobrazení seznamů (např. Široký seznam) zvolte v Kodi v bočním menu (šipka doleva). Kodi si ho zapamatuje pro všechny seznamy doplňku.
+
+Další video po skončení spouští Kodi, pokud je v něm zapnutá volba **Nastavení → Přehrávač → Videa → Automaticky přehrát další video**. Volbou **Po skončení videa přehrát další** to můžete vypnout jen pro tento doplněk.
 
 ## Jak to funguje
 

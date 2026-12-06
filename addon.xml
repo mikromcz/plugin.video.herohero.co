@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="plugin.video.herohero.co" name="Herohero" version="1.2.1" provider-name="mikrom">
+<addon id="plugin.video.herohero.co" name="Herohero" version="1.2.2" provider-name="mikrom">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
         <import addon="script.module.requests" version="2.22.0"/>
@@ -20,7 +20,7 @@
         <platform>all</platform>
         <license>MIT</license>
         <website>https://herohero.co</website>
-        <news>1.2.1 - Czech disclaimer; view mode options removed from settings (Kodi remembers the chosen view itself)&#10;1.2.0 - Two-factor authentication (authenticator app) supported at login&#10;1.1.2 - Fix possible Kodi crash after playback: refresh the listing only when Kodi is idle&#10;1.1.1 - Fix: creator lists (Following, Subscriptions, Explore) now really open in the chosen view (Wide list)&#10;1.1.0 - Watch progress synced with herohero.co both ways: resume where you left off, progress bars, Continue watching includes Kodi playback&#10;1.0.2 - Wide list view for creators (configurable view modes); context menu: follow/unfollow, save/remove post&#10;1.0.1 - Log in button and login status in settings; menu reloads after closing settings&#10;1.0.0 - Initial release</news>
+        <news>1.2.2 - New setting to stop playing the next video automatically when one ends&#10;1.2.1 - Czech disclaimer; view mode options removed from settings (Kodi remembers the chosen view itself)&#10;1.2.0 - Two-factor authentication (authenticator app) supported at login&#10;1.1.2 - Fix possible Kodi crash after playback: refresh the listing only when Kodi is idle&#10;1.1.1 - Fix: creator lists (Following, Subscriptions, Explore) now really open in the chosen view (Wide list)&#10;1.1.0 - Watch progress synced with herohero.co both ways: resume where you left off, progress bars, Continue watching includes Kodi playback&#10;1.0.2 - Wide list view for creators (configurable view modes); context menu: follow/unfollow, save/remove post&#10;1.0.1 - Log in button and login status in settings; menu reloads after closing settings&#10;1.0.0 - Initial release</news>
         <assets>
             <icon>resources/media/icon.png</icon>
             <fanart>resources/media/fanart.jpg</fanart>
