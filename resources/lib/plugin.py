@@ -677,10 +677,11 @@ class Plugin(object):
         except ValueError:
             ended = 0
         since = time.time() - ended
-        playlist = xbmc.PlayList(xbmc.PLAYLIST_VIDEO)
-        log('Play request %s/%s: video playlist %d/%d, %.1fs after last end'
-            % (self.params.get('id'), self.params.get('idx', 0), playlist.getposition(),
-               playlist.size(), since), xbmc.LOGINFO)
+        video, music = xbmc.PlayList(xbmc.PLAYLIST_VIDEO), xbmc.PlayList(xbmc.PLAYLIST_MUSIC)
+        log('Play request %s/%s: video playlist %d/%d, music playlist %d/%d, '
+            '%.1fs after last end'
+            % (self.params.get('id'), self.params.get('idx', 0), video.getposition(),
+               video.size(), music.getposition(), music.size(), since), xbmc.LOGINFO)
         if 0 <= since < AUTOPLAY_WINDOW:
             log('Not playing: started automatically after the previous video ended',
                 xbmc.LOGINFO)
@@ -690,29 +691,33 @@ class Plugin(object):
     def trim_autoplay_queue(self):
         """Stop Kodi from playing the next video when this one ends.
 
-        With Kodi's "Play next video automatically" on, Kodi queues the rest of the
-        folder in the video playlist and starts at the chosen item. If that playlist
-        is what is resolving us right now, drop our items queued after it.
+        With "Play next video automatically" (videos) or "Play next song
+        automatically" (music, on by default) Kodi queues the rest of the folder in
+        a playlist and starts at the chosen item. If that playlist is what is
+        resolving us right now, drop our items queued after it.
         """
-        try:
-            playlist = xbmc.PlayList(xbmc.PLAYLIST_VIDEO)
-            size, pos = playlist.size(), playlist.getposition()
-            if size < 2 or not 0 <= pos < size:
-                return
-            current = playlist[pos].getPath()
-            if query_of(current) != self.params:
-                return  # not started from this playlist
-            prefix = 'plugin://%s/' % ADDON_ID
-            removed = 0
-            for i in range(size - 1, pos, -1):
-                path = playlist[i].getPath()
-                if path.startswith(prefix) and path != current:
-                    playlist.remove(path)
-                    removed += 1
-            if removed:
-                log('Autoplay off: removed %d queued item(s)' % removed)
-        except (RuntimeError, IndexError, AttributeError) as e:
-            log('Could not trim the playlist: %r' % e, xbmc.LOGWARNING)
+        for kind in (xbmc.PLAYLIST_VIDEO, xbmc.PLAYLIST_MUSIC):
+            try:
+                self._trim_playlist(xbmc.PlayList(kind))
+            except (RuntimeError, IndexError, AttributeError) as e:
+                log('Could not trim the playlist: %r' % e, xbmc.LOGWARNING)
+
+    def _trim_playlist(self, playlist):
+        size, pos = playlist.size(), playlist.getposition()
+        if size < 2 or not 0 <= pos < size:
+            return
+        current = playlist[pos].getPath()
+        if query_of(current) != self.params:
+            return  # not started from this playlist
+        prefix = 'plugin://%s/' % ADDON_ID
+        removed = 0
+        for i in range(size - 1, pos, -1):
+            path = playlist[i].getPath()
+            if path.startswith(prefix) and path != current:
+                playlist.remove(path)
+                removed += 1
+        if removed:
+            log('Autoplay off: removed %d queued item(s)' % removed, xbmc.LOGINFO)
 
     def resume_position(self, asset):
         """Where to start: 0, the saved position, or None if the user cancelled."""

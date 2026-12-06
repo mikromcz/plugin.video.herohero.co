@@ -42,7 +42,7 @@ Bez přihlášení funguje sekce Objevovat a hledání tvůrců. Obsah pro před
 
 Zobrazení seznamů (např. Široký seznam) zvolte v Kodi v bočním menu (šipka doleva). Kodi si ho zapamatuje pro všechny seznamy doplňku.
 
-Volba **Po skončení videa přehrát další** je ve výchozím stavu vypnutá: po skončení videa se nic dalšího nespustí, ať by ho spouštělo cokoli (volba Kodi *Automaticky přehrát další video*, fronta přehrávání…). Po zapnutí se doplněk řídí chováním Kodi.
+Volba **Po skončení videa přehrát další** je ve výchozím stavu vypnutá: po skončení videa se nic dalšího nespustí, ať by ho spouštělo cokoli (volba Kodi *Automaticky přehrát další video* nebo *Automaticky přehrát další skladbu*, fronta přehrávání…). Po zapnutí se doplněk řídí chováním Kodi.
 
 ## Jak to funguje
 
