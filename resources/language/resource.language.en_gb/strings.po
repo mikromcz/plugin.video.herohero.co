@@ -375,3 +375,7 @@ msgstr ""
 msgctxt "#30196"
 msgid "too many attempts, try again later"
 msgstr ""
+
+msgctxt "#30197"
+msgid "[locked]"
+msgstr ""

@@ -32,6 +32,7 @@ MFA_REQUIRED = 'MFA_REQUIRED'
 MFA_ATTEMPTS = 3
 MFA_CANCEL_QUIET = 600  # after "cancel" don't ask for a code again (except on explicit login)
 LOCK_STALE = 30         # seconds after which a refresh lock is considered abandoned
+ACCESS_TTL = 300        # renew the session at least this often (the web assumes ~400 s)
 API_BASE = 'https://svc-prod.herohero.co'
 GRAPHQL_URL = API_BASE + '/graphql/'
 VERIFY_URL = API_BASE + '/auth/v1/firebase/verify'
@@ -458,11 +459,17 @@ class HeroheroClient(object):
         access = body.get('accessToken') if isinstance(body, dict) else None
         exp = _jwt_exp(access) if access else None
         if exp is None:
+            # Only an access-token cookie tells when the session expires - a refresh
+            # token cookie lives for weeks and would stop us from ever renewing.
             for cookie in self.session.cookies:
-                exp = _jwt_exp(cookie.value or '')
-                if exp:
-                    break
-        self._state['access_exp'] = exp or int(time.time()) + 600
+                if 'access' in (cookie.name or '').lower():
+                    exp = _jwt_exp(cookie.value or '')
+                    if exp:
+                        break
+        # The server quietly treats an expired session as a guest (locked posts,
+        # no error), so never trust it for longer than the website does.
+        limit = int(time.time()) + ACCESS_TTL
+        self._state['access_exp'] = min(exp, limit) if exp else limit
         has_cookie = any('herohero' in (c.domain or '') for c in self.session.cookies)
         if access and not has_cookie:
             self._log('No session cookie received, using Bearer token')
@@ -486,7 +493,15 @@ class HeroheroClient(object):
         return True
 
     def _expired(self):
-        return self._state.get('access_exp', 0) - 60 < time.time()
+        soon = time.time() + 60
+        if self._state.get('access_exp', 0) < soon:
+            return True
+        # A session cookie (JWT) that is about to expire would no longer be sent.
+        for cookie in self.session.cookies:
+            if (cookie.expires and cookie.expires < soon and 'herohero' in (cookie.domain or '')
+                    and (cookie.value or '').startswith('eyJ')):
+                return True
+        return False
 
     def ensure_session(self, interactive=False):
         """Make sure an authenticated session exists when credentials are set.

@@ -401,8 +401,8 @@ class Plugin(object):
 
     def post_info(self, post):
         user = post.get('user') or {}
-        title = (post.get('title') or '').strip()
-        text = strip_html(post.get('text') or '')
+        title = no_emoji(post.get('title') or '')
+        text = no_emoji(strip_html(post.get('text') or ''))
         if not title:
             title = text.split('\n', 1)[0][:100] if text else ''
         date = (post.get('publishedAt') or '')[:10]
@@ -412,7 +412,7 @@ class Plugin(object):
             'title': title,
             'plot': text,
             'date': date,
-            'creator': user.get('name') or '',
+            'creator': no_emoji(user.get('name') or ''),
             'creator_id': user.get('id') or user.get('path'),
             'following': user.get('isFollowing'),
             'post_id': post.get('id'),
@@ -524,7 +524,8 @@ class Plugin(object):
         asset = preview[0] if preview else {}
         thumb = self.img(asset.get('thumbnailUrl') or asset.get('previewStaticUrl')
                          or first_image(post) or info['avatar'])
-        li = xbmcgui.ListItem(u'\U0001F512 ' + label, offscreen=True)
+        # A text tag rather than a lock emoji: Kodi's fonts have no emoji.
+        li = xbmcgui.ListItem('[COLOR FFE0A030]%s[/COLOR] %s' % (L(30197), label), offscreen=True)
         li.setArt({'thumb': thumb or ICON, 'icon': thumb or ICON,
                    'fanart': self.img(info['cover'], 1280) or FANART})
         set_video_info(li, {
@@ -568,14 +569,14 @@ class Plugin(object):
         for user in creators:
             if not user or user.get('isDeleted'):
                 continue
-            name = user.get('name') or user.get('path') or user.get('id')
+            name = no_emoji(user.get('name') or '') or user.get('path') or user.get('id')
             counts = user.get('counts') or {}
             lines = []
             if not user.get('hasCountsHidden') and counts:
                 lines.append(' | '.join(
                     [L(30164) % counts.get('posts', 0), L(30165) % counts.get('followers', 0)]))
             if user.get('bio'):
-                lines.append(user['bio'])
+                lines.append(no_emoji(user['bio']))
             thumb = self.img((user.get('image') or {}).get('url'), 400)
             fanart = self.img((user.get('coverImage') or {}).get('url'), 1280)
             li = xbmcgui.ListItem(name, offscreen=True)
@@ -783,6 +784,25 @@ class Plugin(object):
 
 _TAG_RE = re.compile(r'<[^>]+>')
 _BR_RE = re.compile(r'<\s*(br|/p|/div|/li)\s*/?>', re.I)
+
+
+# Emoji and pictographs: Kodi's fonts can't draw them (they show as boxes).
+_EMOJI_RE = re.compile(
+    '[\U0001F000-\U0001FAFF'   # emoticons, pictographs, transport, flags, ...
+    '\u2300-\u23FF'            # technical (watch, hourglass, play/pause, ...)
+    '\u2600-\u27BF'            # misc symbols, dingbats (heart, star, check, ...)
+    '\u2B00-\u2BFF'            # arrows & stars (white star, ...)
+    '\uFE00-\uFE0F'            # variation selectors
+    '\U000E0000-\U000E007F'    # tag characters (subdivision flags)
+    '\u200D\u20E3]')           # zero-width joiner, keycap
+
+
+def no_emoji(text):
+    if not text:
+        return text or ''
+    text = _EMOJI_RE.sub('', text)
+    lines = (re.sub(r'[ \t]{2,}', ' ', line).strip() for line in text.split('\n'))
+    return '\n'.join(lines).strip()
 
 
 def strip_html(text):

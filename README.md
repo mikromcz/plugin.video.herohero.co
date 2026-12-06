@@ -14,7 +14,7 @@ Neoficiální doplněk pro [Kodi](https://kodi.tv), který zpřístupňuje obsah
 - **Synchronizace průběhu sledování s webem v obou směrech:** pokračování tam, kde jste skončili, ukazatel průběhu a značka „zhlédnuto“
 - **Kontextové menu:** Sledovat / Přestat sledovat, Uložit / Odebrat z uložených, Přejít na tvůrce, Obnovit
 - **Mezipaměť na disku** pro rychlejší procházení, s nastavitelnou dobou platnosti
-- Zamčené příspěvky (bez předplatného) se dají zobrazit se zámkem 🔒, nebo úplně skrýt
+- Zamčené příspěvky (bez předplatného) se dají zobrazit se značkou [zamčeno], nebo úplně skrýt
 - Lokalizace: čeština a angličtina
 
 ## Požadavky

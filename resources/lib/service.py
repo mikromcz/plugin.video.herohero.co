@@ -8,7 +8,6 @@ playback starts and follows the player until it stops.
 """
 import json
 import os
-import threading
 import time
 
 import xbmc
@@ -40,70 +39,50 @@ def profile_dir():
 
 
 class Reporter(object):
-    """Sends progress in a worker thread so player callbacks never block."""
+    """Queues progress reports; the service loop sends them (see flush).
+
+    No worker threads and no Container.Refresh: with newer Python versions Kodi's
+    embedded interpreters crash easily when several run Python at the same time
+    (crashes in PyThreadState_Swap / Py_NewInterpreter). Kodi updates the played
+    item in the listing by itself, and the bumped cache makes the next load fresh.
+    """
 
     def __init__(self):
-        self._lock = threading.Lock()
+        self.pending = []
 
     def send(self, item, seconds, final=False):
-        threading.Thread(target=self._send, args=(item, seconds, final)).start()
+        self.pending.append((item, seconds, final))
+
+    def flush(self):
+        while self.pending:
+            item, seconds, final = self.pending.pop(0)
+            # Only the newest of several queued reports for the same video matters.
+            if not final and any(p[0] is item for p in self.pending):
+                continue
+            self._send(item, seconds, final)
 
     def _send(self, item, seconds, final):
-        with self._lock:
-            addon = xbmcaddon.Addon(ADDON_ID)
-            if addon.getSetting('sync_progress') == 'false':
-                return
-            profile = profile_dir()
-            api = HeroheroClient(profile, addon.getSetting('email'), addon.getSetting('password'),
-                                 log=log)
-            if not api.has_credentials:
-                return
-            seconds = max(0.0, min(float(seconds), float(item.get('duration') or seconds)))
-            try:
-                api.update_progress(item['asset_id'], seconds, item['post_id'])
-                log('Progress %s @ %.0fs%s' % (item['asset_id'], seconds,
-                                               ' (final)' if final else ''))
-            except (HeroheroError, LoginRequired, IOError, OSError) as e:
-                log('Progress update failed: %s' % e, xbmc.LOGWARNING)
-            except Exception as e:  # noqa: BLE001 - never let the service die
-                log('Progress update failed: %r' % e, xbmc.LOGWARNING)
-            if final:
-                # Listings (resume points, Continue watching) changed on the server.
-                Cache(os.path.join(profile, 'cache')).bump()
-                refresh_when_idle()
-
-
-def kodi_busy():
-    return (xbmc.getCondVisibility('Container.IsUpdating')
-            or xbmc.getCondVisibility('Window.IsActive(busydialog)')
-            or xbmc.getCondVisibility('Window.IsActive(busydialognocancel)'))
-
-
-def refresh_when_idle(timeout=15, quiet=1.5):
-    """Refresh our listing so it shows the new progress - but only once Kodi is idle.
-
-    After playback Kodi reloads the listing by itself; starting a second load of the
-    same directory while the first is running can crash Kodi (race in its directory
-    cache), so wait until nothing has been loading for `quiet` seconds.
-    """
-    monitor = xbmc.Monitor()
-    deadline = time.time() + timeout
-    idle_since = None
-    while True:
-        if monitor.waitForAbort(0.25) or time.time() > deadline:
+        addon = xbmcaddon.Addon(ADDON_ID)
+        if addon.getSetting('sync_progress') == 'false':
             return
-        if xbmc.getCondVisibility('Player.HasMedia'):
-            return  # something else is playing now
-        if kodi_busy():
-            idle_since = None
-            continue
-        idle_since = idle_since or time.time()
-        if time.time() - idle_since >= quiet:
-            break
-    if (xbmc.getCondVisibility('Window.IsActive(videos)')
-            and xbmc.getInfoLabel('Container.FolderPath').startswith('plugin://' + ADDON_ID)):
-        log('Refreshing listing after playback')
-        xbmc.executebuiltin('Container.Refresh')
+        profile = profile_dir()
+        api = HeroheroClient(profile, addon.getSetting('email'), addon.getSetting('password'),
+                             log=log)
+        if not api.has_credentials:
+            return
+        seconds = max(0.0, min(float(seconds), float(item.get('duration') or seconds)))
+        try:
+            api.update_progress(item['asset_id'], seconds, item['post_id'])
+            log('Progress %s @ %.0fs%s' % (item['asset_id'], seconds,
+                                           ' (final)' if final else ''))
+        except (HeroheroError, LoginRequired, IOError, OSError) as e:
+            log('Progress update failed: %s' % e, xbmc.LOGWARNING)
+        except Exception as e:  # noqa: BLE001 - never let the service die
+            log('Progress update failed: %r' % e, xbmc.LOGWARNING)
+        if final:
+            # Listings (resume points, Continue watching) changed on the server.
+            Cache(os.path.join(profile, 'cache')).bump()
+
 
 
 class Player(xbmc.Player):
@@ -203,4 +182,5 @@ def run():
         if monitor.waitForAbort(1):
             break
         player.tick()
+        player.reporter.flush()
     log('Stopped')

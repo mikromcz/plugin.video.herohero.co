@@ -375,3 +375,7 @@ msgstr "nesprávný kód z ověřovací aplikace"
 msgctxt "#30196"
 msgid "too many attempts, try again later"
 msgstr "příliš mnoho pokusů, zkuste to později"
+
+msgctxt "#30197"
+msgid "[locked]"
+msgstr "[zamčeno]"
