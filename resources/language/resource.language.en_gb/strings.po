@@ -65,7 +65,7 @@ msgid "Sync watch progress with Herohero"
 msgstr ""
 
 msgctxt "#30019"
-msgid "Play the next video when one ends (if allowed in Kodi settings)"
+msgid "Play the next video when one ends"
 msgstr ""
 
 msgctxt "#30020"

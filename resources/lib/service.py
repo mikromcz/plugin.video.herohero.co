@@ -25,6 +25,7 @@ from .cache import Cache
 
 ADDON_ID = 'plugin.video.herohero.co'
 HANDOFF_PROPERTY = 'herohero.handoff'
+ENDED_PROPERTY = 'herohero.ended'   # time.time() when a video last played to its end
 REPORT_EVERY = 30       # seconds between progress reports while playing (web: 20 s)
 HANDOFF_MAX_AGE = 180   # ignore hand-overs older than this (seconds)
 SEEK_TOLERANCE = 10     # don't seek if Kodi already started within this many seconds
@@ -171,6 +172,9 @@ class Player(xbmc.Player):
         self._finish(self.position)
 
     def onPlayBackEnded(self):
+        # Lets the plugin recognise a play request that follows right after the end
+        # (Kodi starting the next item by itself) - see Plugin.autoplay_blocked.
+        xbmcgui.Window(10000).setProperty(ENDED_PROPERTY, '%.3f' % time.time())
         item = self.item
         self._finish(float((item or {}).get('duration') or self.position))
 

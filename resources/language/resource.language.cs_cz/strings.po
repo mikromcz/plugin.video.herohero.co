@@ -65,8 +65,8 @@ msgid "Sync watch progress with Herohero"
 msgstr "Synchronizovat průběh sledování s Herohero"
 
 msgctxt "#30019"
-msgid "Play the next video when one ends (if allowed in Kodi settings)"
-msgstr "Po skončení videa přehrát další (pokud to dovoluje nastavení Kodi)"
+msgid "Play the next video when one ends"
+msgstr "Po skončení videa přehrát další"
 
 msgctxt "#30020"
 msgid "Cache"

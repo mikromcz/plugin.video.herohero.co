@@ -24,7 +24,7 @@ except ImportError:  # pragma: no cover - Kodi 18
 
 from .api import AuthError, HeroheroClient, HeroheroError, LoginRequired, TwoFactorRequired
 from .cache import Cache
-from .service import HANDOFF_PROPERTY
+from .service import ENDED_PROPERTY, HANDOFF_PROPERTY
 
 ADDON = xbmcaddon.Addon()
 ADDON_ID = ADDON.getAddonInfo('id')
@@ -49,6 +49,7 @@ DAY = 24 * 3600
 SEARCH_HISTORY_SIZE = 15
 RESUME_MIN = 10        # seconds watched before offering to resume
 FINISHED_LEFT = 20     # seconds left at which a video counts as watched
+AUTOPLAY_WINDOW = 5    # a play request this soon after a video ended is Kodi's autoplay
 
 
 def L(string_id):
@@ -590,10 +591,14 @@ class Plugin(object):
 
     # ---------------------------------------------------------------- playback
     def do_play(self):
-        if ADDON.getSetting('autoplay_next') == 'false':
+        autoplay = ADDON.getSetting('autoplay_next') == 'true'
+        if not autoplay:
             self.trim_autoplay_queue()
         # Always fetch fresh: stream URLs are signed and subscription state can change.
         post = self.api.post(self.params['id'])
+        if not autoplay and self.autoplay_blocked():
+            xbmcplugin.setResolvedUrl(self.handle, False, xbmcgui.ListItem())
+            return
         if not post or post.get('__typename') != 'CompleteContentPost':
             notify(L(30151))
             xbmcplugin.setResolvedUrl(self.handle, False, xbmcgui.ListItem())
@@ -663,6 +668,24 @@ class Plugin(object):
             }))
         log('Playing %s from %.0fs' % (path.split('?')[0], start))
         xbmcplugin.setResolvedUrl(self.handle, True, li)
+
+    def autoplay_blocked(self):
+        """True if this play request came right after a video ended, i.e. it was
+        started by Kodi (playlist/queue) rather than by the user."""
+        try:
+            ended = float(xbmcgui.Window(10000).getProperty(ENDED_PROPERTY) or 0)
+        except ValueError:
+            ended = 0
+        since = time.time() - ended
+        playlist = xbmc.PlayList(xbmc.PLAYLIST_VIDEO)
+        log('Play request %s/%s: video playlist %d/%d, %.1fs after last end'
+            % (self.params.get('id'), self.params.get('idx', 0), playlist.getposition(),
+               playlist.size(), since), xbmc.LOGINFO)
+        if 0 <= since < AUTOPLAY_WINDOW:
+            log('Not playing: started automatically after the previous video ended',
+                xbmc.LOGINFO)
+            return True
+        return False
 
     def trim_autoplay_queue(self):
         """Stop Kodi from playing the next video when this one ends.
