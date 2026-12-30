@@ -2,3 +2,11 @@
 *.png binary
 *.jpg binary
 *.zip binary
+
+# Not part of the release zip
+.gitattributes export-ignore
+.github export-ignore
+.gitignore export-ignore
+README.md export-ignore
+LICENSE export-ignore
+build.py export-ignore

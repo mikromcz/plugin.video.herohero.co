@@ -77,7 +77,7 @@ python build.py
 
 Vytvoří `dist/plugin.video.herohero.co-<verze>.zip` s verzí podle `addon.xml`. Do ZIPu jdou jen soubory doplňku.
 
-Nová verze: zvyšte `version` a doplňte `<news>` v `addon.xml`, spusťte `python build.py` a ZIP přiložte k novému GitHub release.
+Nová verze: zvyšte `version` a doplňte `<news>` v `addon.xml`, pushněte a vydejte GitHub release s tagem `v<verze>`. ZIP se sestaví a přiloží sám a aktualizuje se i [Kodi repozitář](https://github.com/mikromcz/repository.mikrom).
 
 ## Licence
 
