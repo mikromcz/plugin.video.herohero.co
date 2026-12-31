@@ -286,7 +286,7 @@ class HeroheroClient(object):
                         os.remove(self._lock_path)
                         continue
                 except OSError:
-                    continue
+                    pass  # just released, or the profile isn't writable: wait, then give up
                 if time.time() > deadline:
                     return False
                 time.sleep(0.2)
@@ -317,8 +317,9 @@ class HeroheroClient(object):
         raw = (self.email.lower() + '\n' + self.password).encode('utf-8')
         return hashlib.sha256(raw).hexdigest() if self.email else ''
 
-    def _drop_session(self):
-        keep = ('device_id', 'login_failed', 'mfa_cancelled')
+    def _drop_session(self, logout=False):
+        # login_failed / mfa_cancelled contain a hash of the credentials: gone after logout.
+        keep = ('device_id',) if logout else ('device_id', 'login_failed', 'mfa_cancelled')
         self._state = {k: v for k, v in self._state.items() if k in keep}
         self._state.setdefault('device_id', _device_id())
         self.session.cookies.clear()
@@ -530,11 +531,33 @@ class HeroheroClient(object):
                 self._unlock()
 
     def logout(self):
+        """Log out on the server and forget the session.
+
+        Returns False if the server didn't confirm it; the local session is dropped anyway.
+        """
+        locked = self._lock()
         try:
-            self.session.post(LOGOUT_URL, timeout=10)
-        except requests.RequestException:
-            pass
-        self._drop_session()
+            self._reload()
+            confirmed = True
+            if self.logged_in:
+                # Not ensure_session(): that could log in again just to log out.
+                if self._expired():
+                    self.refresh()
+                if self._state.get('bearer'):
+                    self.session.headers['Authorization'] = 'Bearer ' + self._state['bearer']
+                try:
+                    r = self.session.post(LOGOUT_URL, timeout=10)
+                    confirmed = r.status_code < 400
+                    if not confirmed:
+                        self._log('Logout failed: HTTP %d' % r.status_code)
+                except requests.RequestException as e:
+                    self._log('Logout failed: %s' % e.__class__.__name__)
+                    confirmed = False
+            self._drop_session(logout=True)
+            return confirmed
+        finally:
+            if locked:
+                self._unlock()
 
     # ---------------------------------------------------------------- graphql
     @staticmethod

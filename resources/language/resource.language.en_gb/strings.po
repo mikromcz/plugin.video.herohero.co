@@ -344,6 +344,10 @@ msgctxt "#30178"
 msgid "Stop following %s?"
 msgstr ""
 
+msgctxt "#30179"
+msgid "Follow %s?"
+msgstr ""
+
 msgctxt "#30180"
 msgid "Resume from %s"
 msgstr ""
@@ -378,4 +382,12 @@ msgstr ""
 
 msgctxt "#30197"
 msgid "[locked]"
+msgstr ""
+
+msgctxt "#30198"
+msgid "Log out of Herohero? The saved password will be removed."
+msgstr ""
+
+msgctxt "#30199"
+msgid "Logged out in Kodi, but the server did not confirm it"
 msgstr ""

@@ -344,6 +344,10 @@ msgctxt "#30178"
 msgid "Stop following %s?"
 msgstr "Přestat sledovat %s?"
 
+msgctxt "#30179"
+msgid "Follow %s?"
+msgstr "Sledovat %s?"
+
 msgctxt "#30180"
 msgid "Resume from %s"
 msgstr "Pokračovat od %s"
@@ -379,3 +383,11 @@ msgstr "příliš mnoho pokusů, zkuste to později"
 msgctxt "#30197"
 msgid "[locked]"
 msgstr "[zamčeno]"
+
+msgctxt "#30198"
+msgid "Log out of Herohero? The saved password will be removed."
+msgstr "Odhlásit se z Herohero? Uložené heslo se smaže."
+
+msgctxt "#30199"
+msgid "Logged out in Kodi, but the server did not confirm it"
+msgstr "V Kodi odhlášeno, ale server odhlášení nepotvrdil"

@@ -619,7 +619,7 @@ class Plugin(object):
                 notify(L(30159))
                 xbmcplugin.setResolvedUrl(self.handle, False, xbmcgui.ListItem())
                 return
-            path = 'plugin://plugin.video.youtube/play/?video_id=%s' % asset['id']
+            path = 'plugin://plugin.video.youtube/play/?' + urlencode({'video_id': asset['id']})
             li = xbmcgui.ListItem(info['title'], path=path)
             xbmcplugin.setResolvedUrl(self.handle, True, li)
             return
@@ -637,6 +637,12 @@ class Plugin(object):
             path = asset['videoStreamUrl']
         if not path:
             notify(L(30152))
+            xbmcplugin.setResolvedUrl(self.handle, False, xbmcgui.ListItem())
+            return
+        if not is_safe_stream(path):
+            log('Refusing to play an unexpected stream address (%s)' % path.split(':', 1)[0][:20],
+                xbmc.LOGERROR)
+            notify(L(30152), xbmcgui.NOTIFICATION_ERROR)
             xbmcplugin.setResolvedUrl(self.handle, False, xbmcgui.ListItem())
             return
 
@@ -744,6 +750,8 @@ class Plugin(object):
 
     def do_follow(self):
         name = self.params.get('name', '')
+        if not xbmcgui.Dialog().yesno(ADDON_NAME, L(30179) % name):
+            return
         if self.api.follow(self.params['id']):
             self._after_change(L(30174) % name)
 
@@ -770,11 +778,16 @@ class Plugin(object):
             xbmc.executebuiltin('Container.Refresh')
 
     def do_logout(self):
-        self.api.logout()
+        if not xbmcgui.Dialog().yesno(ADDON_NAME, L(30198)):
+            return
+        confirmed = self.api.logout()
         self.cache.clear()
         ADDON.setSetting('password', '')
         set_status(ADDON, None)
-        notify(L(30155))
+        if confirmed:
+            notify(L(30155))
+        else:
+            notify(L(30199), xbmcgui.NOTIFICATION_WARNING, 6000)
         xbmc.executebuiltin('Container.Refresh')
 
 
@@ -834,6 +847,12 @@ def playable_assets(post):
         elif kind == 'PostBunnyAsset' and asset.get('url'):
             out.append(asset)
     return out
+
+
+def is_safe_stream(url):
+    """Only plain https: no plugin://, smb:// or local paths, and no '|' (Kodi's
+    separator for extra HTTP options)."""
+    return url.lower().startswith('https://') and '|' not in url
 
 
 def first_image(post):
